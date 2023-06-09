@@ -18,3 +18,78 @@ I am supplying packaged .pcx files [Wave_Images.zip](https://github.com/ravimoha
 ```
 Here ```ANEWave0``` is the name that we will be using to refer the image ```Wave1.pcx```, within the package. Note that number of imports depends on the number of .pcx files you have for a complete sequence of the animation.
 
+We need to tell Chat Diamond about the textures we imported, about the animation rate we want to play, and the size of the images to be displayed. All this is done using the data structure [```AnEmote```](https://github.com/ravimohan1991/ChatDiamond/blob/0bee2742e4a3df38f00ef9d711d3be6c3ac80673/Classes/CDUTChatTextTextureAnimEmoteArea.uc#L192). So we declare a global variable ```AnimWave```, like so
+```
+ var AnEmote AnimBarfEmote;
+ var AnEmote AnimWaveEmote;
+```
+and start filling up with the information like so, in function [```Created()```](https://github.com/ravimohan1991/ChatDiamond/blob/0bee2742e4a3df38f00ef9d711d3be6c3ac80673/Classes/CDUTChatTextTextureAnimEmoteArea.uc#L336)
+```
+ AnimWaveEmote.CurrentAnimFrame = 0;                      // keeps track of the current frame being displayed
+ AnimWaveEmote.TextSymbol = "/a";                         // the chat message symbol equivalent for the emote, this apppears in Emo window's emoji frame                          
+ AnimWaveEmote.Atlas[0] = texture'ANEWAVE0';              // imported textures
+ AnimWaveEmote.Atlas[1] = texture'ANEWAVE1';
+ AnimWaveEmote.Atlas[2] = texture'ANEWAVE2';
+ AnimWaveEmote.Atlas[3] = texture'ANEWAVE3';
+ AnimWaveEmote.TexChatSizeFraction = 0.80;               // the size of images
+ AnimWaveEmote.StatusBarText = "Wave!";                  // the text to display on status bar when mouse hovers on the miniframe in Emo window
+```
+Finally we tell ChatDiamond the emote's text equivalent text sequence like so
+```
+RecognizableEmoTextSymbols[27] = ":y";
+RecognizableEmoTextSymbols[28] = ":4";
+RecognizableEmoTextSymbols[29] = ":3";
+RecognizableEmoTextSymbols[30] = "/b";
+RecognizableEmoTextSymbols[31] = "/p";
+RecognizableEmoTextSymbols[32] = "/a";
+```
+Note the index of ```RecongnizableEmoTextSymbols``` array, which should be incremented without gap. Now we need to make certain more incremental edits which are like so
+1. in function [```GetEmoteTextSymbol```](https://github.com/ravimohan1991/ChatDiamond/blob/0bee2742e4a3df38f00ef9d711d3be6c3ac80673/Classes/CDUTChatTextTextureAnimEmoteArea.uc#L274) make the following edit
+    ```
+    case  32: return  AnimWaveEmote.TextSymbol;
+    ```
+2. in function [```GetEmoteSatusBar```](https://github.com/ravimohan1991/ChatDiamond/blob/0bee2742e4a3df38f00ef9d711d3be6c3ac80673/Classes/CDUTChatTextTextureAnimEmoteArea.uc#LL289C18-L289C39)
+    ```
+    case  32: return  AnimWaveEmote.StatusBarText;
+    ```
+3. in function [```GetEmoTexture```](https://github.com/ravimohan1991/ChatDiamond/blob/0bee2742e4a3df38f00ef9d711d3be6c3ac80673/Classes/CDUTChatTextTextureAnimEmoteArea.uc#L314)
+    ```
+    case  32: return  AnimWaveEmote.Atlas[AnimWaveEmote.CurrentAnimFrame];     
+    ```
+Again a reminder, the "case" index should match the ```RecongnizableEmoTextSymbols``` in the subsequent edits on addition of emotes.
+
+Moving on, we modify the function [```DrawChatMessageWithEmoji```](https://github.com/ravimohan1991/ChatDiamond/blob/0bee2742e4a3df38f00ef9d711d3be6c3ac80673/Classes/CDUTChatTextTextureAnimEmoteArea.uc#L776) to include the following snippet
+```
+else if(Identifier == 55)
+{
+ 	EmoteYDrawCoordinate =  DrawY - AnimWaveEmote.Atlas[AnimWaveEmote.CurrentAnimFrame].VSize * AnimWaveEmote.TexChatSizeFraction / 2 + SomeHeight / 2;
+
+ 	DrawStretchedTexture(C, DrawX, EmoteYDrawCoordinate, AnimWaveEmote.Atlas[AnimWaveEmote.CurrentAnimFrame].USize * AnimWaveEmote.TexChatSizeFraction,
+ 			AnimBarfEmote.Atlas[AnimWaveEmote.CurrentAnimFrame].USize * AnimWaveEmote.TexChatSizeFraction, AnimWaveEmote.Atlas[AnimWaveEmote.CurrentAnimFrame]);
+
+ 	LateralDisplacement +=  AnimWaveEmote.Atlas[0].USize * AnimWaveEmote.TexChatSizeFraction;
+ 	DrawX += AnimWaveEmote.Atlas[0].USize * AnimWaveEmote.TexChatSizeFraction;
+
+ 	Message = Mid(Message, EmojiLocation + 2);
+}
+```
+look for the function [```LookForEmojiTextRepresentation```](https://github.com/ravimohan1991/ChatDiamond/blob/0bee2742e4a3df38f00ef9d711d3be6c3ac80673/Classes/CDUTChatTextTextureAnimEmoteArea.uc#LL960C15-L960C45) (pun intended) and modify like so
+```
+...
+for(Counter = 0; Counter <= 32; Counter++)
+{
+  ...
+  case  32: EmoArray[EmoCount].Identifier = 55; break;
+  ...
+}
+```
+extremely important that case number (here 32) and Identifier (here 55) match with the previous entries. Also ensure that the loop goes over all the elements of ```EmoArray``` including the latest entry (here 32). Finally, last edit for the file ```CDUTChatTextTextureAnimEmoteArea.uc```, look for the [```Tick```](https://github.com/ravimohan1991/ChatDiamond/blob/0bee2742e4a3df38f00ef9d711d3be6c3ac80673/Classes/CDUTChatTextTextureAnimEmoteArea.uc#L902) and modify like so
+```
+...
+AnimWaveEmote.CurrentAnimFrame++;
+...
+if(AnimWaveEmote.CurrentAnimFrame > 3)          // looping condition here three means there are four elements or frames which 
+{
+ 	AnimWaveEmote.CurrentAnimFrame = 0;		
+}
+```
