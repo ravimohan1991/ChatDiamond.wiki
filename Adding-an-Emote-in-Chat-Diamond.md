@@ -65,7 +65,7 @@ else if(Identifier == 55)
  	EmoteYDrawCoordinate =  DrawY - AnimWaveEmote.Atlas[AnimWaveEmote.CurrentAnimFrame].VSize * AnimWaveEmote.TexChatSizeFraction / 2 + SomeHeight / 2;
 
  	DrawStretchedTexture(C, DrawX, EmoteYDrawCoordinate, AnimWaveEmote.Atlas[AnimWaveEmote.CurrentAnimFrame].USize * AnimWaveEmote.TexChatSizeFraction,
- 			AnimBarfEmote.Atlas[AnimWaveEmote.CurrentAnimFrame].USize * AnimWaveEmote.TexChatSizeFraction, AnimWaveEmote.Atlas[AnimWaveEmote.CurrentAnimFrame]);
+ 			AnimWaveEmote.Atlas[AnimWaveEmote.CurrentAnimFrame].USize * AnimWaveEmote.TexChatSizeFraction, AnimWaveEmote.Atlas[AnimWaveEmote.CurrentAnimFrame]);
 
  	LateralDisplacement +=  AnimWaveEmote.Atlas[0].USize * AnimWaveEmote.TexChatSizeFraction;
  	DrawX += AnimWaveEmote.Atlas[0].USize * AnimWaveEmote.TexChatSizeFraction;
@@ -92,4 +92,10 @@ if(AnimWaveEmote.CurrentAnimFrame > 3)          // looping condition here three 
 {
  	AnimWaveEmote.CurrentAnimFrame = 0;		
 }
+```
+Here we are just telling Chat Diamond to loop the frame counter in accordance with the number of frames that we have for repetitive animation.
+
+Lastly, in the file ```CDEmoDisplayArea.uc```, we make a minor change in the function [PrepareMFDrawLL](https://github.com/ravimohan1991/ChatDiamond/blob/0bee2742e4a3df38f00ef9d711d3be6c3ac80673/Classes/CDEmoDisplayArea.uc#L492) like so
+```
+for(EmoCounter = 29; EmoCounter < 33; EmoCounter++)
 ```
