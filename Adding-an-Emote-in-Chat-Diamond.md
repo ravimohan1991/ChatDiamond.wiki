@@ -99,3 +99,8 @@ Lastly, in the file ```CDEmoDisplayArea.uc```, we make a minor change in the fun
 ```
 for(EmoCounter = 29; EmoCounter < 33; EmoCounter++)
 ```
+Please refer to commit [aaf76995](https://github.com/ravimohan1991/ChatDiamond/commit/aaf7699555d9069d104019f423f45531505fcf43) to see precise insertions of the code. The final result is like so
+
+![image](https://github.com/ravimohan1991/ChatDiamond/assets/2173654/904da5a5-46bc-4fdc-a775-b8b64d02fbe0)
+
+![image](https://github.com/ravimohan1991/ChatDiamond/assets/2173654/a6146919-cfc2-4765-b5df-e6fad37c6ce8)
