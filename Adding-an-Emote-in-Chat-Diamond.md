@@ -34,6 +34,10 @@ and start filling up with the information like so, in function [```Created()```]
  AnimWaveEmote.TexChatSizeFraction = 0.80;               // the size of images
  AnimWaveEmote.StatusBarText = "Wave!";                  // the text to display on status bar when mouse hovers on the miniframe in Emo window
 ```
+For a smooth configurable, size interpolation add the following code in [```Resized()```](https://github.com/ravimohan1991/ChatDiamond/blob/aaf7699555d9069d104019f423f45531505fcf43/Classes/CDChatWindowChat.uc#L763) and [```ConfigurationUpdated()```](https://github.com/ravimohan1991/ChatDiamond/blob/aaf7699555d9069d104019f423f45531505fcf43/Classes/CDChatWindowChat.uc#L774)
+```
+TheTextArea.AnimWaveEmote.TexChatSizeFraction = 0.08 * FrameWindow.EmoSize;
+``` 
 Finally we tell ChatDiamond the emote's text equivalent text sequence like so
 ```
 RecognizableEmoTextSymbols[27] = ":y";
