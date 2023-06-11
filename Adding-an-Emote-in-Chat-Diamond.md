@@ -34,7 +34,7 @@ and start filling up with the information like so, in function [```Created()```]
  AnimWaveEmote.TexChatSizeFraction = 0.80;               // the size of images
  AnimWaveEmote.StatusBarText = "Wave!";                  // the text to display on status bar when mouse hovers on the miniframe in Emo window
 ```
-For a smooth configurable, size interpolation add the following code in [```Resized()```](https://github.com/ravimohan1991/ChatDiamond/blob/aaf7699555d9069d104019f423f45531505fcf43/Classes/CDChatWindowChat.uc#L763) and [```ConfigurationUpdated()```](https://github.com/ravimohan1991/ChatDiamond/blob/aaf7699555d9069d104019f423f45531505fcf43/Classes/CDChatWindowChat.uc#L774)
+For a smooth configurable, size interpolation add the following code in [```Resized()```](https://github.com/ravimohan1991/ChatDiamond/blob/aaf7699555d9069d104019f423f45531505fcf43/Classes/CDChatWindowChat.uc#L763) and [```ConfigurationUpdated()```](https://github.com/ravimohan1991/ChatDiamond/blob/aaf7699555d9069d104019f423f45531505fcf43/Classes/CDChatWindowChat.uc#L774) routines of ```CDChatWindowChat```
 ```
 TheTextArea.AnimWaveEmote.TexChatSizeFraction = 0.08 * FrameWindow.EmoSize;
 ``` 
@@ -103,7 +103,7 @@ Lastly, in the file ```CDEmoDisplayArea.uc```, we make a minor change in the fun
 ```
 for(EmoCounter = 29; EmoCounter < 33; EmoCounter++)
 ```
-Please refer to commit [aaf76995](https://github.com/ravimohan1991/ChatDiamond/commit/aaf7699555d9069d104019f423f45531505fcf43) to see precise insertions of the code. The final result is like so
+Please refer to commit [aaf76995](https://github.com/ravimohan1991/ChatDiamond/commit/aaf7699555d9069d104019f423f45531505fcf43) (or [57611fa1](https://github.com/ravimohan1991/ChatDiamond/commit/57611fa108133a4877aa2b1d93ece7376d40e4ce)) to see precise insertions of the code. The final result is like so
 
 ![image](https://github.com/ravimohan1991/ChatDiamond/assets/2173654/904da5a5-46bc-4fdc-a775-b8b64d02fbe0)
 
