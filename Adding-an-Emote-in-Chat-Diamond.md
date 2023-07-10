@@ -18,7 +18,7 @@ I am supplying packaged .pcx files [Wave_Images.zip](https://github.com/ravimoha
 ```
 Here ```ANEWave0``` is the name that we will be using to refer the image ```Wave1.pcx```, within the package. Note that number of imports depends on the number of .pcx files you have for a complete sequence of the animation.
 
-We need to tell Chat Diamond about the textures we imported, about the animation rate we want to play, and the size of the images to be displayed. All this is done using the data structure [```AnEmote```](https://github.com/ravimohan1991/ChatDiamond/blob/0bee2742e4a3df38f00ef9d711d3be6c3ac80673/Classes/CDUTChatTextTextureAnimEmoteArea.uc#L192). So we declare a global variable ```AnimWave```, like so
+We need to tell Chat Diamond about the textures we imported, about the animation rate we want to play, and the size of the images to be displayed. All this is done using the data structure [```AnEmote```](https://github.com/ravimohan1991/ChatDiamond/blob/0bee2742e4a3df38f00ef9d711d3be6c3ac80673/Classes/CDUTChatTextTextureAnimEmoteArea.uc#L192). So we declare a global variable ```AnimWaveEmote```, like so
 ```
  var AnEmote AnimBarfEmote;
  var AnEmote AnimWaveEmote;
