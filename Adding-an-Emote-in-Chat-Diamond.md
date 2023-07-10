@@ -7,7 +7,7 @@ Suppose that you want to add the wave animation. First you need a sequence of .p
 ![WAVE3](https://github.com/ravimohan1991/ChatDiamond/assets/2173654/3711034b-accf-487d-9c22-20ba2ae0c2b3)
 ![WAVE4](https://github.com/ravimohan1991/ChatDiamond/assets/2173654/e208df67-90f6-4c52-a0cb-94e74716b819)
 
-I am supplying packaged .pcx files [Wave_Images.zip](https://github.com/ravimohan1991/ChatDiamond/files/11700673/Wave_Images.zip). You first need to extract them to ```ChatDiamond/Textures``` directory. You may want to note down the specifications of the Next, we want to import the images to our ChatDiamond package. We do that by adding the following lines in ```CDUTChatTextTextureAnimEmoteArea.uc```
+I am supplying packaged .pcx files [Wave_Images.zip](https://github.com/ravimohan1991/ChatDiamond/files/11700673/Wave_Images.zip). You, then, need to extract them to ```ChatDiamond/Textures``` directory. You may want to note down the specifications of the image files. Next, we want to import the images to our ChatDiamond package. We do that by adding the following lines in ```CDUTChatTextTextureAnimEmoteArea.uc```
 
 ```
  // Wave Emote
